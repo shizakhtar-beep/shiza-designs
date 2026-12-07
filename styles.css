@@ -621,12 +621,13 @@ html.reveal-on .skill-chips:not(.in) li{opacity:0;transform:translateX(-16px)}
 .skill-icon{grid-row:auto;align-self:center}
 .skill-chips{grid-column:1/-1;margin:2px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 /* Nurture v2: research-to-decisions map */
-.ra-map{margin:24px 0 18px;padding:18px 16px 10px;border-radius:14px;background:var(--card-2);overflow-x:auto}
-.ra-map svg{display:block;width:100%;min-width:760px;height:auto}
+.ra-map{margin:24px 0 18px;padding:18px 16px 10px;border-radius:14px;background:var(--card-2)}
+.ra-map svg{display:block;width:100%;height:auto}
 .ra-links path{fill:none;stroke:rgba(254,251,234,.28);stroke-width:2}
 .ra-loop{fill:none;stroke:var(--green);stroke-width:2;stroke-dasharray:6 7}
 .ra-loop-label{font:400 20px var(--hand);fill:var(--green);text-anchor:middle}
-.ra-in rect:first-child,.ra-out rect{fill:#2f2f2d;stroke:color-mix(in srgb,var(--c) 55%,transparent);stroke-width:1.5}
+/* Source boxes are square on the left, so the colour bar sits flush with the edge */
+.ra-in .ra-box,.ra-out rect{fill:#2f2f2d;stroke:color-mix(in srgb,var(--c) 55%,transparent);stroke-width:1.5}
 .ra-bar{fill:var(--c)}
 .ra-h{font:700 17px var(--body);fill:var(--ink)}
 .ra-s{font:400 14px var(--body);fill:var(--muted)}
