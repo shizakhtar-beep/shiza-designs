@@ -162,7 +162,7 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
       if(el.matches(counters)) countUp(el);
       else if(el.matches('.art-grid')){
         // The whole gallery drops in together, row by row and left to right, as soon as it reaches the screen
-        el.querySelectorAll('.art-col').forEach((col,c)=>col.querySelectorAll('figure').forEach((f,r)=>{f.style.animationDelay=`${r*160+c*70}ms`; f.classList.add('in')}));
+        el.querySelectorAll('.art-col').forEach((col,c)=>col.querySelectorAll('figure').forEach((f,r)=>{f.style.animationDelay=`${r*160+c*70}ms`; f.addEventListener('animationend',()=>{f.classList.add('landed'); f.style.animationDelay=''},{once:true}); f.classList.add('in')}));
       }
       else {el.classList.add('in'); el.dispatchEvent(new Event('reveal'))}
       return false;
