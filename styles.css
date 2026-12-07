@@ -74,7 +74,7 @@ main{max-width:960px;margin:0 auto;padding:56px 16px 24px}
 @media(prefers-reduced-motion:reduce){.photo-wrap.fallen .doodle-face path{animation:none;stroke-dashoffset:0}.photo-wrap.fallen .doodle-face .shade{opacity:var(--o,1)}}
 .polaroid{z-index:1}
 .photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 66%;border-radius:2px}
-.polaroid figcaption{display:flex;justify-content:space-between;align-items:end;margin-top:6px;font:400 .8rem/1.1 var(--hand)}
+.polaroid figcaption{display:flex;justify-content:space-between;align-items:end;margin-top:6px;font:400 .98rem/1.1 var(--hand)}
 .intro{padding-top:12px}
 .intro-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:12px 24px}
 h1{font:700 clamp(2.2rem,6vw,2.9rem)/1 var(--display);text-transform:uppercase;margin-top:10px}
@@ -82,6 +82,8 @@ h1{font:700 clamp(2.2rem,6vw,2.9rem)/1 var(--display);text-transform:uppercase;m
 .links{display:flex;align-items:center;gap:6px}
 .icon{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;transition:background .3s,color .3s}
 .icon svg{width:20px;height:20px}
+/* The LinkedIn mark carries its weight low, so the envelope sits 1px lower to look level with it */
+.icon[href^="mailto:"] svg{transform:translateY(1px)}
 .icon:hover,.icon:focus-visible{background:var(--pink);color:var(--bg)}
 .btn{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:8px 14px;border-radius:8px;background:var(--pink);color:var(--bg);font:700 .875rem/1.2 var(--ui);text-decoration:none;transition:transform .4s var(--spring)}
 .btn svg{width:12px;height:12px}
@@ -112,10 +114,11 @@ h1{font:700 clamp(2.2rem,6vw,2.9rem)/1 var(--display);text-transform:uppercase;m
 /* Project cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:36px 24px}
 .item{display:flex;flex-direction:column}
+.item[hidden]{display:none}
 .shot{aspect-ratio:16/10;display:grid;place-items:center;border-radius:14px;color:var(--muted);font:400 1.1rem var(--hand);border:1px solid var(--line);background:color-mix(in srgb,var(--c,var(--ink)) 12%,var(--card-2))}
 .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:16px}
 .tags li{margin:0;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,var(--card-2));color:var(--c);font:500 .8rem/1.4 var(--ui)}
-.item h3{font:400 1.125rem/1.4 var(--body);margin-top:12px}
+.item h3{font:700 1.125rem/1.4 var(--body);margin-top:12px}
 .item h3 a{text-decoration:none}
 .item h3 a:hover{text-decoration:underline}
 
@@ -158,6 +161,7 @@ footer a{padding:6px 0}
 .section-title{font:700 1.75rem/1.1 var(--display);text-transform:uppercase;margin-bottom:24px}
 .hand-word{font-family:var(--hand);font-weight:400;font-size:1.4em;line-height:0;text-transform:none;letter-spacing:0;color:var(--purple)}
 .tab .hand-word{font-size:1.5em;margin-right:2px}
+.section-title .hand-word{margin-left:.14em}
 .item h3 .desc{font-weight:300}
 /* Phones: tighter tabs so all three fit without scrolling */
 @media(max-width:480px){.tabs{padding-left:10px;padding-right:10px}.tab{padding:11px 12px 9px;letter-spacing:.04em}}
@@ -488,6 +492,12 @@ footer a{text-underline-offset:.25em}
 .skill-title{font:700 .95rem/1.3 var(--body);color:var(--ink)}
 .skill-chips{margin:4px 0 0}
 .skill-chips li{background:color-mix(in srgb,var(--c) 14%,var(--card-2));color:var(--ink);font-size:.8rem}
+/* Skill chips slide in one by one as their card reaches the screen, then wiggle on hover */
+.skill-chips li{--dl:calc(var(--i,0)*45ms);transition:opacity .4s ease var(--dl),transform .55s var(--spring) var(--dl)}
+html.reveal-on .skill-chips:not(.in) li{opacity:0;transform:translateX(-16px)}
+.skill-chips li:hover{animation:chip-wiggle .5s ease}
+@keyframes chip-wiggle{20%{transform:rotate(-4deg)}45%{transform:rotate(3deg)}70%{transform:rotate(-2deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.skill-chips li:hover{animation:none}}
 @media(max-width:640px){.skills{grid-template-columns:1fr}}
 /* Research: the route from problem to solution, and the platforms studied */
 .route{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
@@ -1266,9 +1276,14 @@ html.reveal-on [data-reveal].in{opacity:1;transform:none}
 .exp-logo-link{flex:none;display:block;border-radius:10px;transition:transform .25s var(--spring),box-shadow .2s}
 .exp-logo-link:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--pink),0 6px 14px rgba(0,0,0,.35)}
 .exp-logo-link .exp-logo{display:block}
-/* Education sits on the same grid as the experience rail, without a dot or a link, over a faint divider */
+/* Education sits on the same grid as the experience rail, without a dot or a link */
 .rail-edu li::before{visibility:hidden}
-.rail-edu{border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+/* About: the title, Experience, Education and Skills labels all sit 32px after whatever comes before them */
+#h-about{margin-bottom:32px}
+#about .rail li:last-child{padding-bottom:0}
+#about .rail+.sub{margin-top:32px}
+/* A very faint divider closes Experience and Education, halfway between the last entry and the next label */
+#about .rail{padding-bottom:32px;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
 /* Icon-only tab (Art) */
 .tab-icon{padding:10px 14px 8px}
 .tab-icon svg{width:20px;height:20px}

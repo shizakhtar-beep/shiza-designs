@@ -1,11 +1,12 @@
-// Experience total counts up from August 2021 (5 yrs 4 mo as of December 2026), so it never needs editing
+// Experience total counts up from August 2021 (5 years & 4 months as of December 2026), so it never needs editing
 const CAREER_START=new Date(2021,7,1);
 const years=document.querySelector('.years');
 if(years){
   const now=new Date();
   const months=(now.getFullYear()-CAREER_START.getFullYear())*12+now.getMonth()-CAREER_START.getMonth()-(now.getDate()<CAREER_START.getDate()?1:0);
   const y=Math.floor(months/12), m=months%12;
-  years.textContent=`(${y} yrs${m?` ${m} mo`:''})`;
+  const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+  years.textContent=`(${plural(y,'year')}${m?` & ${plural(m,'month')}`:''})`;
 }
 
 // Tapping the pin knocks the photo down; a doodled face fills the gap until it comes back
@@ -151,7 +152,9 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 }else{
   document.documentElement.classList.add('reveal-on');
   const counters='[data-count],[data-count-time]';
-  let pending=[...document.querySelectorAll(`[data-reveal],.pg-sec>:not(.sw-infos,.wr-cards),.sw-infos>*,.wr-cards>*,.sw-pills,.wl-strip,.wl-sps>*,.wl-stats>*,.art-grid,${counters}`)];
+  // Skill chips slide in one after another, so each list needs its order
+  document.querySelectorAll('.skill-chips').forEach(ul=>[...ul.children].forEach((li,i)=>li.style.setProperty('--i',i)));
+  let pending=[...document.querySelectorAll(`[data-reveal],.pg-sec>:not(.sw-infos,.wr-cards),.sw-infos>*,.wr-cards>*,.sw-pills,.wl-strip,.wl-sps>*,.wl-stats>*,.art-grid,.skill-chips,${counters}`)];
   const reveal=()=>{
     pending=pending.filter(el=>{
       const r=el.getBoundingClientRect(), line=innerHeight*(el.hasAttribute('data-reveal')?.92:.82);
